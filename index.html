@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Runner's Hub - Landing Page</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            darkRun: '#0A0A0A',
+            darkCard: '#121212',
+            orangeRun: '#FF6B00',
+            orangeDeep: '#FF5500',
+            softGray: '#94A3B8',
+          },
+          boxShadow: {
+            orangeGlow: '0 0 35px rgba(255, 107, 0, 0.35)',
+            cardGlow: '0 20px 60px rgba(0, 0, 0, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0A0A0A;
+    }
+
+    .glass-card {
+      background: rgba(18, 18, 18, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .route-line {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      animation: drawRoute 4s ease forwards infinite alternate;
+    }
+
+    @keyframes drawRoute {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .pulse-dot {
+      transform-origin: center;
+      animation: pulseDot 1.6s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+
+      70% {
+        transform: scale(1.8);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 0;
+      }
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: 0.8s ease;
+    }
+
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .fade-up,
+      .route-line,
+      .pulse-dot {
+        animation: none;
+        transition: none;
+      }
+
+      .fade-up {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="text-white overflow-x-hidden">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-darkRun/80 backdrop-blur-xl border-b border-white/10">
+    <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+      <a href="#home" class="flex items-center gap-3">
+        <img
+          src="LOGO.png"
+          alt="Runner's Hub Logo"
+          class="h-11 w-auto object-contain"
+        />
+
+        <span class="font-black tracking-tight text-xl text-white">
+          Runner's <span class="text-orangeRun">Hub</span>
+        </span>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-7 text-sm text-slate-300">
+        <a href="#fitur" class="hover:text-orangeRun transition">Fitur</a>
+        <a href="#dashboard" class="hover:text-orangeRun transition">Dashboard</a>
+        <a href="#planner" class="hover:text-orangeRun transition">Planner</a>
+        <a href="#shoes" class="hover:text-orangeRun transition">Shoe Tracker</a>
+        <a href="#pace" class="hover:text-orangeRun transition">Pace</a>
+        <a href="#challenge" class="hover:text-orangeRun transition">Challenge</a>
+      </div>
+
+      <a
+        href="#pace"
+        class="hidden md:inline-flex px-5 py-2.5 rounded-full bg-orangeRun text-black font-black hover:bg-orangeDeep transition shadow-orangeGlow"
+      >
+        Mulai Berlari
+      </a>
+
+      <button
+        id="menuBtn"
+        class="lg:hidden w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center"
+        aria-label="Buka menu navigasi"
+      >
+        <span class="text-2xl">☰</span>
+      </button>
+    </nav>
+
+    <div id="mobileMenu" class="hidden lg:hidden px-6 pb-5 bg-darkRun border-t border-white/10">
+      <div class="flex flex-col gap-4 text-slate-300 pt-4">
+        <a href="#fitur" class="mobile-link hover:text-orangeRun transition">Fitur</a>
+        <a href="#dashboard" class="mobile-link hover:text-orangeRun transition">Dashboard</a>
+        <a href="#planner" class="mobile-link hover:text-orangeRun transition">Planner</a>
+        <a href="#shoes" class="mobile-link hover:text-orangeRun transition">Shoe Tracker</a>
+        <a href="#pace" class="mobile-link hover:text-orangeRun transition">Pace</a>
+        <a href="#challenge" class="mobile-link hover:text-orangeRun transition">Challenge</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative min-h-screen flex items-center pt-24 overflow-hidden bg-[#070707]">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=1800&q=80"
+        alt="Runner at sunrise"
+        class="w-full h-full object-cover opacity-30"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-black via-black/90 to-black/40"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_45%,rgba(255,107,0,0.22),transparent_35%)]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+
+      <div class="fade-up">
+        <h1 class="text-5xl md:text-7xl font-black leading-[0.95] tracking-tight mb-6">
+          Langkah Lebih Jauh,
+          <span class="block text-orangeRun">
+            Catat Setiap Progres.
+          </span>
+        </h1>
+
+        <p class="text-softGray text-lg md:text-xl leading-relaxed max-w-xl mb-9">
+          Lacak rute, hitung pace, susun latihan, dan ikuti tantangan dalam satu platform yang dirancang untuk mendukung konsistensi lari.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a
+            href="#pace"
+            class="px-8 py-4 rounded-full bg-orangeRun text-black font-black text-center hover:bg-orangeDeep transition shadow-orangeGlow"
+          >
+            Mulai Berlari
+          </a>
+
+          <a
+            href="#fitur"
+            class="px-8 py-4 rounded-full border border-white/15 bg-white/5 font-bold text-center hover:bg-white/10 transition"
+          >
+            Lihat Fitur
+          </a>
+        </div>
+      </div>
+
+      <div class="relative hidden lg:flex justify-center fade-up">
+        <div class="absolute w-80 h-80 bg-orangeRun/20 blur-[90px] rounded-full"></div>
+
+        <div class="relative w-[360px] rounded-[2rem] border border-white/10 bg-zinc-950/90 p-5 shadow-orangeGlow">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <p class="text-softGray text-sm">Morning Run</p>
+              <h3 class="text-2xl font-black">Dago Route</h3>
+            </div>
+
+            <div class="w-12 h-12 rounded-2xl bg-orangeRun text-black flex items-center justify-center font-black">
+              ▶
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 mb-6 text-center">
+            <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-3">
+              <p class="text-2xl font-black">7.8</p>
+              <p class="text-[10px] text-softGray tracking-widest">KM</p>
+            </div>
+
+            <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-3">
+              <p class="text-2xl font-black text-orangeRun">5'12</p>
+              <p class="text-[10px] text-softGray tracking-widest">PACE</p>
+            </div>
+
+            <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-3">
+              <p class="text-2xl font-black">520</p>
+              <p class="text-[10px] text-softGray tracking-widest">CAL</p>
+            </div>
+          </div>
+
+          <div class="h-64 rounded-3xl bg-gradient-to-br from-zinc-900 to-black border border-white/10 relative overflow-hidden">
+            <div
+              class="absolute inset-0 opacity-20"
+              style="background-image: linear-gradient(#ffffff12 1px, transparent 1px), linear-gradient(90deg, #ffffff12 1px, transparent 1px); background-size: 28px 28px;"
+            ></div>
+
+            <svg viewBox="0 0 360 240" class="absolute inset-0 w-full h-full">
+              <path
+                d="M30 190 C80 120, 105 210, 160 145 S235 70, 280 120 S315 190, 335 55"
+                fill="none"
+                stroke="#FF6B00"
+                stroke-width="8"
+                stroke-linecap="round"
+                class="route-line"
+              />
+              <circle cx="30" cy="190" r="8" fill="#FFFFFF" />
+              <circle cx="335" cy="55" r="8" fill="#FF6B00" />
+              <circle cx="335" cy="55" r="16" fill="#FF6B00" opacity="0.35" class="pulse-dot" />
+            </svg>
+
+            <div class="absolute bottom-4 left-4 right-4 flex justify-between text-xs text-softGray">
+              <span>Start</span>
+              <span class="text-orangeRun font-bold">6.42 KM</span>
+              <span>Finish</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="py-12 bg-darkRun border-y border-white/10">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-6 text-center">
+      <div class="fade-up">
+        <p class="text-5xl font-black text-white">150K+</p>
+        <p class="mt-2 text-orangeRun font-bold uppercase tracking-widest text-sm">Pelari Aktif</p>
+      </div>
+
+      <div class="fade-up">
+        <p class="text-5xl font-black text-white">2.4M+</p>
+        <p class="mt-2 text-orangeRun font-bold uppercase tracking-widest text-sm">Kilometer Ditempuh</p>
+      </div>
+
+      <div class="fade-up">
+        <p class="text-5xl font-black text-white">450+</p>
+        <p class="mt-2 text-orangeRun font-bold uppercase tracking-widest text-sm">Rute Terpetakan</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="fitur" class="py-24 bg-gradient-to-b from-darkRun to-black">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="max-w-2xl mb-14 fade-up">
+        <p class="text-orangeRun font-black uppercase tracking-[0.28em] text-sm mb-3">
+          Fitur Utama
+        </p>
+
+        <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-5">
+          Hal penting untuk lari lebih konsisten.
+        </h2>
+
+        <p class="text-softGray text-lg leading-relaxed">
+          Mulai dari menyusun latihan, mengikuti tantangan, memantau sepatu, sampai menghitung pace dalam tampilan yang sederhana.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <a href="#planner" class="glass-card rounded-[2rem] p-7 fade-up group hover:border-orangeRun/40 transition">
+          <p class="text-orangeRun text-sm font-bold mb-5">Planner</p>
+          <h3 class="text-2xl font-black mb-3 leading-tight">Susun latihan dengan lebih jelas.</h3>
+          <p class="text-softGray text-sm leading-relaxed mb-8">
+            Pilih target lari dan dapatkan rencana latihan sesuai level.
+          </p>
+          <span class="text-sm font-bold text-white group-hover:text-orangeRun transition">Lihat Planner →</span>
+        </a>
+
+        <a href="#shoes" class="glass-card rounded-[2rem] p-7 fade-up group hover:border-orangeRun/40 transition">
+          <p class="text-orangeRun text-sm font-bold mb-5">Shoe Tracker</p>
+          <h3 class="text-2xl font-black mb-3 leading-tight">Pantau jarak pemakaian sepatu.</h3>
+          <p class="text-softGray text-sm leading-relaxed mb-8">
+            Catat jarak sepatu untuk menjaga kenyamanan latihan.
+          </p>
+          <span class="text-sm font-bold text-white group-hover:text-orangeRun transition">Cek Sepatu →</span>
+        </a>
+
+        <a href="#pace" class="glass-card rounded-[2rem] p-7 fade-up group hover:border-orangeRun/40 transition">
+          <p class="text-orangeRun text-sm font-bold mb-5">Pace</p>
+          <h3 class="text-2xl font-black mb-3 leading-tight">Hitung ritme lari dengan cepat.</h3>
+          <p class="text-softGray text-sm leading-relaxed mb-8">
+            Masukkan jarak dan waktu untuk mengetahui pace rata-rata.
+          </p>
+          <span class="text-sm font-bold text-white group-hover:text-orangeRun transition">Hitung Pace →</span>
+        </a>
+
+        <a href="#challenge" class="glass-card rounded-[2rem] p-7 fade-up group hover:border-orangeRun/40 transition">
+          <p class="text-orangeRun text-sm font-bold mb-5">Challenge</p>
+          <h3 class="text-2xl font-black mb-3 leading-tight">Jaga motivasi lewat target bulanan.</h3>
+          <p class="text-softGray text-sm leading-relaxed mb-8">
+            Ikuti tantangan dan pantau progres bersama komunitas.
+          </p>
+          <span class="text-sm font-bold text-white group-hover:text-orangeRun transition">Ikuti Challenge →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Preview -->
+  <section id="dashboard" class="py-24 bg-black">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-8 items-center">
+
+      <div class="lg:col-span-5 fade-up">
+        <p class="text-orangeRun font-black uppercase tracking-[0.3em] text-sm mb-3">
+          Smart Dashboard
+        </p>
+
+        <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-6">
+          Ringkasan performa dalam satu tampilan.
+        </h2>
+
+        <p class="text-softGray text-lg leading-relaxed mb-8">
+          Pantau jarak mingguan, pace rata-rata, dan streak latihan tanpa perlu membaca data yang terlalu rumit.
+        </p>
+
+        <div class="space-y-4">
+          <div class="flex gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-orangeRun text-black flex items-center justify-center font-black">01</div>
+            <div>
+              <h3 class="font-bold text-xl">Weekly Summary</h3>
+              <p class="text-softGray">Ringkasan jarak dan durasi latihan.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-orangeRun text-black flex items-center justify-center font-black">02</div>
+            <div>
+              <h3 class="font-bold text-xl">Average Pace</h3>
+              <p class="text-softGray">Pace rata-rata dari sesi terbaru.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-orangeRun text-black flex items-center justify-center font-black">03</div>
+            <div>
+              <h3 class="font-bold text-xl">Training Streak</h3>
+              <p class="text-softGray">Konsistensi latihan dari hari ke hari.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 glass-card rounded-[2rem] p-6 fade-up">
+        <div class="grid md:grid-cols-3 gap-5 mb-5">
+          <div class="rounded-3xl bg-black/50 border border-white/10 p-5">
+            <p class="text-softGray text-sm">Weekly KM</p>
+            <h3 class="text-4xl font-black text-orangeRun mt-2">42.8</h3>
+          </div>
+
+          <div class="rounded-3xl bg-black/50 border border-white/10 p-5">
+            <p class="text-softGray text-sm">Avg Pace</p>
+            <h3 class="text-4xl font-black text-white mt-2">5'18</h3>
+          </div>
+
+          <div class="rounded-3xl bg-black/50 border border-white/10 p-5">
+            <p class="text-softGray text-sm">Streak</p>
+            <h3 class="text-4xl font-black text-orangeRun mt-2">14D</h3>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-black/50 border border-white/10 p-6">
+          <div class="flex items-end justify-between h-56 gap-3">
+            <div class="w-full bg-orangeRun/30 rounded-t-2xl h-[35%]"></div>
+            <div class="w-full bg-orangeRun/50 rounded-t-2xl h-[55%]"></div>
+            <div class="w-full bg-orangeRun rounded-t-2xl h-[70%]"></div>
+            <div class="w-full bg-orangeRun/40 rounded-t-2xl h-[45%]"></div>
+            <div class="w-full bg-orangeRun rounded-t-2xl h-[90%]"></div>
+            <div class="w-full bg-orangeRun/60 rounded-t-2xl h-[62%]"></div>
+            <div class="w-full bg-orangeRun/80 rounded-t-2xl h-[78%]"></div>
+          </div>
+
+          <div class="flex justify-between text-xs text-softGray mt-4">
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+            <span>Sun</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Training Planner -->
+  <section id="planner" class="py-24 bg-gradient-to-b from-black to-darkRun">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-10 items-center">
+
+      <div class="glass-card rounded-[2rem] p-7 order-2 lg:order-1 fade-up">
+        <h3 class="text-3xl font-black mb-2">
+          Training Plan Generator
+        </h3>
+
+        <p class="text-softGray mb-6">
+          Pilih level dan target untuk membuat rencana latihan singkat.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4 mb-5">
+          <div>
+            <label class="block text-sm text-slate-300 mb-2" for="levelInput">
+              Level Pelari
+            </label>
+
+            <select
+              id="levelInput"
+              class="w-full px-5 py-4 rounded-2xl bg-black/50 border border-white/10 outline-none focus:border-orangeRun transition"
+            >
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm text-slate-300 mb-2" for="goalInput">
+              Target
+            </label>
+
+            <select
+              id="goalInput"
+              class="w-full px-5 py-4 rounded-2xl bg-black/50 border border-white/10 outline-none focus:border-orangeRun transition"
+            >
+              <option value="5K">5K</option>
+              <option value="10K">10K</option>
+              <option value="21K">Half Marathon</option>
+            </select>
+          </div>
+        </div>
+
+        <button
+          id="generatePlanBtn"
+          class="w-full py-4 rounded-2xl bg-orangeRun text-black font-black hover:bg-orangeDeep transition shadow-orangeGlow"
+        >
+          Buat Rencana Latihan
+        </button>
+
+        <div id="planOutput" class="mt-6 grid gap-3"></div>
+      </div>
+
+      <div class="order-1 lg:order-2 fade-up">
+        <p class="text-orangeRun font-black uppercase tracking-[0.3em] text-sm mb-3">
+          Planner
+        </p>
+
+        <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-6">
+          Latihan lebih terarah sejak awal.
+        </h2>
+
+        <p class="text-softGray text-lg leading-relaxed mb-8">
+          Gunakan planner untuk menyusun latihan sesuai kemampuan dan target jarak yang ingin dicapai.
+        </p>
+
+        <div class="relative pl-8 border-l border-orangeRun/40 space-y-7">
+          <div>
+            <span class="absolute -left-3 w-6 h-6 rounded-full bg-orangeRun"></span>
+            <h3 class="text-xl font-black">Easy Run</h3>
+            <p class="text-softGray">Latihan ringan untuk membangun dasar.</p>
+          </div>
+
+          <div>
+            <span class="absolute -left-3 w-6 h-6 rounded-full bg-orangeRun"></span>
+            <h3 class="text-xl font-black">Tempo Run</h3>
+            <p class="text-softGray">Latihan ritme untuk meningkatkan pace.</p>
+          </div>
+
+          <div>
+            <span class="absolute -left-3 w-6 h-6 rounded-full bg-orangeRun"></span>
+            <h3 class="text-xl font-black">Long Run</h3>
+            <p class="text-softGray">Latihan jarak panjang untuk daya tahan.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Shoe Tracker -->
+  <section id="shoes" class="py-24 bg-gradient-to-b from-darkRun to-black">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-10 items-center">
+
+      <div class="lg:col-span-5 fade-up">
+        <p class="text-orangeRun font-black uppercase tracking-[0.3em] text-sm mb-3">
+          Shoe Tracker
+        </p>
+
+        <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-6">
+          Kelola jarak pemakaian sepatu lari dengan lebih terukur.
+        </h2>
+
+        <p class="text-softGray text-lg leading-relaxed mb-8">
+          Pantau total jarak pemakaian sepatu untuk membantu menjaga kenyamanan dan performa saat berlatih.
+        </p>
+
+        <div class="grid grid-cols-2 gap-3 max-w-md">
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+            <p class="text-sm text-softGray mb-1">Batas Rekomendasi</p>
+            <p class="text-xl font-black text-orangeRun">600 KM</p>
+          </div>
+
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+            <p class="text-sm text-softGray mb-1">Status</p>
+            <p class="text-xl font-black text-white">Aktif</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 grid md:grid-cols-2 gap-6">
+
+        <div class="glass-card rounded-[2rem] p-7 fade-up">
+          <div class="mb-6">
+            <p class="text-softGray text-sm mb-1">Sepatu Terdaftar</p>
+            <h3 class="text-2xl font-black">Nike Pegasus 40</h3>
+          </div>
+
+          <label class="block text-sm text-slate-300 mb-2" for="shoeInput">
+            Total jarak pemakaian
+          </label>
+
+          <input
+            id="shoeInput"
+            type="number"
+            min="0"
+            value="420"
+            class="w-full px-5 py-4 rounded-2xl bg-black/50 border border-white/10 outline-none focus:border-orangeRun transition mb-5"
+          />
+
+          <div class="h-4 bg-white/10 rounded-full overflow-hidden mb-4">
+            <div
+              id="shoeBar"
+              class="h-full w-[70%] bg-orangeRun rounded-full transition-all duration-500"
+            ></div>
+          </div>
+
+          <div class="flex justify-between text-sm text-softGray mb-6">
+            <span>0 KM</span>
+            <span>600 KM</span>
+          </div>
+
+          <div
+            id="shoeStatus"
+            class="p-4 rounded-2xl bg-orangeRun/10 border border-orangeRun/30 text-orangeRun text-sm font-bold leading-relaxed"
+          >
+            Sepatu masih berada dalam rentang pemakaian yang aman.
+          </div>
+        </div>
+
+        <div class="glass-card rounded-[2rem] p-7 fade-up">
+          <div class="mb-6">
+            <p class="text-softGray text-sm mb-1">Estimasi Hidrasi</p>
+            <h3 class="text-2xl font-black">Hitung kebutuhan air</h3>
+          </div>
+
+          <label class="block text-sm text-slate-300 mb-2" for="hydrationInput">
+            Rencana jarak latihan
+          </label>
+
+          <input
+            id="hydrationInput"
+            type="number"
+            min="0"
+            value="8"
+            class="w-full px-5 py-4 rounded-2xl bg-black/50 border border-white/10 outline-none focus:border-orangeRun transition mb-5"
+          />
+
+          <button
+            id="hydrationBtn"
+            class="w-full py-4 rounded-2xl bg-orangeRun text-black font-black hover:bg-orangeDeep transition"
+          >
+            Hitung Estimasi
+          </button>
+
+          <div
+            id="hydrationOutput"
+            class="mt-6 p-4 rounded-2xl bg-white/5 border border-white/10 text-softGray text-sm leading-relaxed"
+          >
+            Masukkan jarak latihan untuk menghitung estimasi kebutuhan air.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Pace Calculator -->
+  <section id="pace" class="py-24 bg-black">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+
+      <div class="fade-up">
+        <p class="text-orangeRun font-black uppercase tracking-[0.3em] text-sm mb-3">
+          Pace Calculator
+        </p>
+
+        <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-6">
+          Hitung pace lari dengan cepat.
+        </h2>
+
+        <p class="text-softGray text-lg leading-relaxed mb-8">
+          Masukkan jarak dan durasi lari untuk mengetahui estimasi pace per kilometer.
+        </p>
+
+        <div class="grid grid-cols-2 gap-4 max-w-md">
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-sm text-softGray">Target 5K</p>
+            <h3 class="text-2xl font-black text-orangeRun">25:00</h3>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-sm text-softGray">Target Pace</p>
+            <h3 class="text-2xl font-black text-orangeRun">5'00</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-[2rem] p-7 shadow-orangeGlow fade-up">
+        <h3 class="text-2xl font-black mb-6">
+          Pace Calculator
+        </h3>
+
+        <div class="space-y-5">
+          <div>
+            <label class="block text-sm text-slate-300 mb-2" for="distanceInput">
+              Jarak Lari (KM)
+            </label>
+
+            <input
+              id="distanceInput"
+              type="number"
+              min="0"
+              step="0.1"
+              value="5"
+              class="w-full px-5 py-4 rounded-2xl bg-black/50 border border-white/10 outline-none focus:border-orangeRun transition"
+            />
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-sm text-slate-300 mb-2" for="hourInput">Jam</label>
+              <input id="hourInput" type="number" min="0" value="0" class="w-full px-4 py-4 rounded-2xl bg-black/50 border border-white/10 outline-none focus:border-orangeRun transition" />
+            </div>
+
+            <div>
+              <label class="block text-sm text-slate-300 mb-2" for="minuteInput">Menit</label>
+              <input id="minuteInput" type="number" min="0" value="25" class="w-full px-4 py-4 rounded-2xl bg-black/50 border border-white/10 outline-none focus:border-orangeRun transition" />
+            </div>
+
+            <div>
+              <label class="block text-sm text-slate-300 mb-2" for="secondInput">Detik</label>
+              <input id="secondInput" type="number" min="0" value="0" class="w-full px-4 py-4 rounded-2xl bg-black/50 border border-white/10 outline-none focus:border-orangeRun transition" />
+            </div>
+          </div>
+
+          <button
+            id="calculateBtn"
+            class="w-full py-4 rounded-2xl bg-orangeRun text-black font-black hover:bg-orangeDeep transition shadow-orangeGlow"
+          >
+            Hitung Pace
+          </button>
+        </div>
+
+        <div class="mt-7 p-6 rounded-3xl bg-black/50 border border-white/10 text-center">
+          <p class="text-softGray text-sm mb-2">Pace Kamu</p>
+          <h4 id="paceResult" class="text-5xl font-black text-orangeRun">5'00"</h4>
+          <p id="paceStatus" class="text-softGray mt-3">
+            Pace akan dihitung berdasarkan jarak dan durasi yang dimasukkan.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Community and Challenge -->
+  <section id="challenge" class="py-24 bg-darkRun">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center max-w-3xl mx-auto mb-14 fade-up">
+        <p class="text-orangeRun font-black uppercase tracking-[0.3em] text-sm mb-3">
+          Community & Challenge
+        </p>
+
+        <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-5">
+          Bangun konsistensi bersama komunitas.
+        </h2>
+
+        <p class="text-softGray text-lg leading-relaxed">
+          Ikuti tantangan bulanan, pantau progres, dan gunakan leaderboard sebagai motivasi latihan.
+        </p>
+      </div>
+
+      <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-6 mb-8">
+        <div
+          class="challenge-card glass-card rounded-3xl p-7 cursor-pointer transition hover:border-orangeRun fade-up"
+          data-progress="45"
+          data-title="September 10K Sprint"
+        >
+          <p class="text-orangeRun font-bold mb-3">Beginner Challenge</p>
+          <h3 class="text-3xl font-black mb-3 leading-tight">September 10K Sprint</h3>
+          <p class="text-softGray mb-6 leading-relaxed">
+            Target 10 KM dalam satu bulan untuk membangun ritme latihan yang konsisten.
+          </p>
+
+          <div class="flex justify-between text-sm mb-2">
+            <span class="text-softGray">Progress</span>
+            <span class="text-orangeRun font-bold">45%</span>
+          </div>
+
+          <div class="h-3 bg-white/10 rounded-full overflow-hidden">
+            <div class="h-full w-[45%] bg-orangeRun rounded-full"></div>
+          </div>
+        </div>
+
+        <div
+          class="challenge-card glass-card rounded-3xl p-7 cursor-pointer transition hover:border-orangeRun fade-up"
+          data-progress="68"
+          data-title="Half Marathon Challenge"
+        >
+          <p class="text-orangeRun font-bold mb-3">Popular Challenge</p>
+          <h3 class="text-3xl font-black mb-3 leading-tight">Half Marathon Challenge</h3>
+          <p class="text-softGray mb-6 leading-relaxed">
+            Program bertahap untuk membantu pelari mempersiapkan target 21K.
+          </p>
+
+          <div class="flex justify-between text-sm mb-2">
+            <span class="text-softGray">Progress</span>
+            <span class="text-orangeRun font-bold">68%</span>
+          </div>
+
+          <div class="h-3 bg-white/10 rounded-full overflow-hidden">
+            <div class="h-full w-[68%] bg-orangeRun rounded-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="challengeOutput"
+        class="max-w-5xl mx-auto text-center text-slate-300 glass-card rounded-2xl p-5 fade-up mb-14"
+      >
+        Pilih salah satu challenge untuk melihat detail progres.
+      </div>
+
+      <div class="max-w-5xl mx-auto glass-card rounded-3xl p-7 fade-up mb-14">
+        <div class="mb-6">
+          <p class="text-orangeRun font-black uppercase tracking-[0.25em] text-xs mb-2">
+            Community Leaderboard
+          </p>
+
+          <h3 class="text-3xl font-black">
+            Top 5 Runner Minggu Ini
+          </h3>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="text-softGray text-sm border-b border-white/10">
+              <tr>
+                <th class="py-3">Rank</th>
+                <th class="py-3">Nama</th>
+                <th class="py-3">Total KM</th>
+                <th class="py-3">Avg Pace</th>
+              </tr>
+            </thead>
+
+            <tbody class="divide-y divide-white/10">
+              <tr>
+                <td class="py-4 text-orangeRun font-black">#1</td>
+                <td class="py-4 font-bold">Raka Pratama</td>
+                <td class="py-4">84.2</td>
+                <td class="py-4">4'48</td>
+              </tr>
+
+              <tr>
+                <td class="py-4 text-orangeRun font-black">#2</td>
+                <td class="py-4 font-bold">Nadia Putri</td>
+                <td class="py-4">76.5</td>
+                <td class="py-4">5'02</td>
+              </tr>
+
+              <tr>
+                <td class="py-4 text-orangeRun font-black">#3</td>
+                <td class="py-4 font-bold">Fajar Aditya</td>
+                <td class="py-4">69.8</td>
+                <td class="py-4">5'10</td>
+              </tr>
+
+              <tr>
+                <td class="py-4 text-orangeRun font-black">#4</td>
+                <td class="py-4 font-bold">Dewi Anggraeni</td>
+                <td class="py-4">63.1</td>
+                <td class="py-4">5'23</td>
+              </tr>
+
+              <tr>
+                <td class="py-4 text-orangeRun font-black">#5</td>
+                <td class="py-4 font-bold">Bima Saputra</td>
+                <td class="py-4">58.4</td>
+                <td class="py-4">5'35</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto no-scrollbar fade-up">
+        <div class="flex gap-5 min-w-max pb-2">
+          <div class="w-80 glass-card rounded-3xl p-6">
+            <p class="text-orangeRun font-bold">Sunday City Run</p>
+            <h3 class="text-2xl font-black mt-2">Bandung Morning Loop</h3>
+            <p class="text-softGray mt-2">06.00 WIB · 7 KM · Easy Pace</p>
+          </div>
+
+          <div class="w-80 glass-card rounded-3xl p-6">
+            <p class="text-orangeRun font-bold">Night Tempo</p>
+            <h3 class="text-2xl font-black mt-2">Urban Speed Session</h3>
+            <p class="text-softGray mt-2">19.30 WIB · 5 KM · Tempo</p>
+          </div>
+
+          <div class="w-80 glass-card rounded-3xl p-6">
+            <p class="text-orangeRun font-bold">Long Run</p>
+            <h3 class="text-2xl font-black mt-2">Lake Endurance Route</h3>
+            <p class="text-softGray mt-2">05.30 WIB · 15 KM · Long Run</p>
+          </div>
+
+          <div class="w-80 glass-card rounded-3xl p-6">
+            <p class="text-orangeRun font-bold">Recovery Run</p>
+            <h3 class="text-2xl font-black mt-2">Park Relax Route</h3>
+            <p class="text-softGray mt-2">16.30 WIB · 4 KM · Recovery</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 bg-darkRun">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <div class="glass-card rounded-[2rem] p-10 md:p-16 relative overflow-hidden fade-up">
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-orangeRun/20 blur-3xl rounded-full"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-orangeRun/10 blur-3xl rounded-full"></div>
+
+        <div class="relative">
+          <h2 class="text-4xl md:text-6xl font-black tracking-tight mb-6">
+            Siap memulai progres berikutnya?
+          </h2>
+
+          <p class="text-softGray text-lg max-w-2xl mx-auto mb-8">
+            Gunakan Runner's Hub untuk mencatat latihan, membaca progres, dan menjaga konsistensi lari Anda.
+          </p>
+
+          <a
+            href="#pace"
+            class="inline-flex px-8 py-4 rounded-full bg-orangeRun text-black font-black hover:bg-orangeDeep transition shadow-orangeGlow"
+          >
+            Coba Hitung Pace
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 bg-black border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-softGray text-sm">
+      <p>© 2026 Runner's Hub. All rights reserved.</p>
+
+      <div class="flex gap-5 items-center">
+        <a href="#" class="hover:text-orangeRun transition">Instagram</a>
+        <a href="#" class="hover:text-orangeRun transition">Strava</a>
+        <a href="#" class="hover:text-orangeRun transition">Community</a>
+        <a href="#home" class="px-4 py-2 rounded-full bg-orangeRun text-black font-black hover:bg-orangeDeep transition">
+          ↑ Atas
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    const calculateBtn = document.getElementById('calculateBtn');
+    const distanceInput = document.getElementById('distanceInput');
+    const hourInput = document.getElementById('hourInput');
+    const minuteInput = document.getElementById('minuteInput');
+    const secondInput = document.getElementById('secondInput');
+    const paceResult = document.getElementById('paceResult');
+    const paceStatus = document.getElementById('paceStatus');
+
+    function calculatePace() {
+      const distance = parseFloat(distanceInput.value);
+      const hours = parseInt(hourInput.value) || 0;
+      const minutes = parseInt(minuteInput.value) || 0;
+      const seconds = parseInt(secondInput.value) || 0;
+      const totalSeconds = (hours * 3600) + (minutes * 60) + seconds;
+
+      if (!distance || distance <= 0 || totalSeconds <= 0) {
+        paceResult.textContent = '--';
+        paceStatus.textContent = 'Masukkan jarak dan waktu yang valid.';
+        return;
+      }
+
+      const paceSeconds = totalSeconds / distance;
+      const paceMin = Math.floor(paceSeconds / 60);
+      const paceSec = Math.round(paceSeconds % 60).toString().padStart(2, '0');
+
+      paceResult.textContent = `${paceMin}'${paceSec}"`;
+
+      if (paceSeconds <= 300) {
+        paceStatus.textContent = 'Pace sangat baik untuk target performa tinggi.';
+      } else if (paceSeconds <= 420) {
+        paceStatus.textContent = 'Pace stabil untuk latihan rutin.';
+      } else {
+        paceStatus.textContent = 'Pace cocok untuk easy run atau pemulihan.';
+      }
+    }
+
+    calculateBtn.addEventListener('click', calculatePace);
+    [distanceInput, hourInput, minuteInput, secondInput].forEach(input => {
+      input.addEventListener('input', calculatePace);
+    });
+
+    const challengeCards = document.querySelectorAll('.challenge-card');
+    const challengeOutput = document.getElementById('challengeOutput');
+
+    challengeCards.forEach(card => {
+      card.addEventListener('click', () => {
+        challengeCards.forEach(item => item.classList.remove('ring-2', 'ring-orangeRun'));
+        card.classList.add('ring-2', 'ring-orangeRun');
+
+        const title = card.dataset.title;
+        const progress = card.dataset.progress;
+
+        challengeOutput.innerHTML = `Challenge <span class="text-orangeRun font-black">${title}</span> memiliki progres <span class="text-orangeRun font-black">${progress}%</span>.`;
+      });
+    });
+
+    const shoeInput = document.getElementById('shoeInput');
+    const shoeBar = document.getElementById('shoeBar');
+    const shoeStatus = document.getElementById('shoeStatus');
+
+    function updateShoeMileage() {
+      const km = parseFloat(shoeInput.value) || 0;
+      const maxKm = 600;
+      const percentage = Math.min((km / maxKm) * 100, 100);
+
+      shoeBar.style.width = `${percentage}%`;
+
+      if (km < 350) {
+        shoeStatus.textContent = 'Sepatu masih berada dalam rentang pemakaian yang aman.';
+        shoeStatus.className = 'p-4 rounded-2xl bg-white/5 border border-white/10 text-slate-200 text-sm font-bold leading-relaxed';
+      } else if (km < 500) {
+        shoeStatus.textContent = 'Sepatu masih dapat digunakan, namun perlu mulai dipantau secara berkala.';
+        shoeStatus.className = 'p-4 rounded-2xl bg-orangeRun/10 border border-orangeRun/30 text-orangeRun text-sm font-bold leading-relaxed';
+      } else {
+        shoeStatus.textContent = 'Sepatu mendekati batas rekomendasi. Pertimbangkan evaluasi kondisi sol.';
+        shoeStatus.className = 'p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm font-bold leading-relaxed';
+      }
+    }
+
+    shoeInput.addEventListener('input', updateShoeMileage);
+
+    const hydrationInput = document.getElementById('hydrationInput');
+    const hydrationBtn = document.getElementById('hydrationBtn');
+    const hydrationOutput = document.getElementById('hydrationOutput');
+
+    function calculateHydration() {
+      const km = parseFloat(hydrationInput.value) || 0;
+
+      if (km <= 0) {
+        hydrationOutput.textContent = 'Masukkan jarak latihan yang valid.';
+        return;
+      }
+
+      const ml = Math.round(km * 120);
+
+      hydrationOutput.innerHTML = `Estimasi kebutuhan air untuk <span class="text-orangeRun font-black">${km} KM</span> adalah sekitar <span class="text-orangeRun font-black">${ml} ml</span>.`;
+    }
+
+    hydrationBtn.addEventListener('click', calculateHydration);
+    hydrationInput.addEventListener('input', calculateHydration);
+
+    const levelInput = document.getElementById('levelInput');
+    const goalInput = document.getElementById('goalInput');
+    const generatePlanBtn = document.getElementById('generatePlanBtn');
+    const planOutput = document.getElementById('planOutput');
+
+    function generatePlan() {
+      const level = levelInput.value;
+      const goal = goalInput.value;
+
+      const plans = {
+        beginner: [
+          'Senin: Easy Run 2 KM',
+          'Rabu: Jogging ringan 20 menit',
+          'Sabtu: Long Run 4 KM'
+        ],
+        intermediate: [
+          'Senin: Easy Run 5 KM',
+          'Rabu: Tempo Run 4 KM',
+          'Minggu: Long Run 8 KM'
+        ],
+        advanced: [
+          'Selasa: Interval 6x400m',
+          'Kamis: Tempo Run 8 KM',
+          'Minggu: Long Run 14 KM'
+        ]
+      };
+
+      planOutput.innerHTML = plans[level].map((item, index) => `
+        <div class="p-4 rounded-2xl bg-black/50 border border-white/10 flex gap-3">
+          <span class="text-orangeRun font-black">${index + 1}.</span>
+          <span>${item} untuk target <b class="text-orangeRun">${goal}</b></span>
+        </div>
+      `).join('');
+    }
+
+    generatePlanBtn.addEventListener('click', generatePlan);
+    [levelInput, goalInput].forEach(input => {
+      input.addEventListener('change', generatePlan);
+    });
+
+    const fadeElements = document.querySelectorAll('.fade-up');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    fadeElements.forEach(element => observer.observe(element));
+
+    calculatePace();
+    updateShoeMileage();
+    calculateHydration();
+    generatePlan();
+  </script>
+</body>
+</html>
